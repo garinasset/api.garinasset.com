@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'API 目录 - 嘉林数据',
+  title: 'API 目录 - 嘉林资产',
 }
 
 export default function RootLayout({

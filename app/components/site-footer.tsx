@@ -17,7 +17,7 @@ export function SiteFooter() {
           sm:text-sm
         "
       >
-        © 2022 - {new Date().getFullYear()} 嘉林数据, 保留所有权利。
+        © 2022 - {new Date().getFullYear()} 嘉林资产, 保留所有权利。
       </div>
     </footer>
   )

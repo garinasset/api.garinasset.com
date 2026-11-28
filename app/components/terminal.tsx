@@ -4,8 +4,9 @@ interface TerminalLink {
 }
 
 interface TerminalLine {
-  type: 'command' | 'text' | 'api' | 'contact' | 'prompt'
+  type: 'command' | 'text' | 'group' | 'api' | 'contact' | 'prompt' | 'spacer'
   text?: string
+  status?: '✓' | '✳'
   links?: TerminalLink[]
 }
 
@@ -18,7 +19,7 @@ const lines: TerminalLine[] = [
   },
   {
     type: 'text',
-    text: 'API 目录 - 嘉林数据 .',
+    text: 'API 目录 - 嘉林资产 .',
   },
   {
     type: 'text',
@@ -29,78 +30,94 @@ const lines: TerminalLine[] = [
     text: '我们已经做的和正在做的 :',
   },
   {
+    type: 'group',
+    text: '嘉林网络基础设施',
+  },
+  {
     type: 'api',
-    text: '✅ 道岔 DNS',
+    text: '道岔 DNS',
+    status: '✓',
     links: [
       {
-        label: 'CLI',
+        label: 'OpenWrt - Luci',
         href: 'https://github.com/garinasset/updns',
       },
       {
-        label: '官方应用',
+        label: '官方主页',
         href: 'https://downloads.garinasset.com/updns/',
       },
     ],
   },
   {
+    type: 'group',
+    text: '嘉林资讯',
+  },
+  {
     type: 'api',
-    text: '✅ IP 地理',
+    text: '沿线新鲜事',
+    status: '✳',
+    links: [
+      {
+        label: 'API',
+        href: '#',
+      },
+      {
+        label: '官方主页',
+        href: 'https://line.garinasset.com',
+      },
+    ],
+  },
+  {
+    type: 'group',
+    text: '嘉林数据',
+  },
+  {
+    type: 'api',
+    text: 'IP 地理',
+    status: '✓',
     links: [
       {
         label: 'API',
         href: 'https://api.garinasset.com/ip/redoc',
       },
       {
-        label: '官方应用',
+        label: '官方主页',
         href: 'https://ip.garinasset.com',
       },
     ],
   },
   {
     type: 'api',
-    text: '❇️ 厘查',
+    text: '厘查',
+    status: '✳',
     links: [
       {
         label: 'API',
         href: '#',
       },
       {
-        label: '官方应用',
+        label: '官方主页',
         href: 'https://leak-check.garinasset.com',
       },
     ],
   },
   {
     type: 'api',
-    text: '❇️ 沿线新鲜事',
+    text: '洞见',
+    status: '✳',
     links: [
       {
         label: 'API',
         href: '#',
       },
       {
-        label: '官方应用',
-        href: 'https://line.garinasset.com',
-      },
-    ],
-  },
-  {
-    type: 'api',
-    text: '❇️ 洞见',
-    links: [
-      {
-        label: 'API',
-        href: '#',
-      },
-      {
-        label: '官方应用',
+        label: '官方主页',
         href: '#',
       },
     ],
   },
   {
-    type: 'text',
-    text: '',
+    type: 'spacer',
   },
   {
     type: 'text',
@@ -135,7 +152,7 @@ function Prompt() {
   )
 }
 
-function TerminalLineView({ line }: { line: TerminalLine }) {
+function TerminalLineView({ line, isLastInGroup }: { line: TerminalLine; isLastInGroup: boolean }) {
   const text = line.text ?? ''
 
   if (line.type === 'command') {
@@ -150,47 +167,66 @@ function TerminalLineView({ line }: { line: TerminalLine }) {
     )
   }
 
+  if (line.type === 'group') {
+    return (
+      <div className="mt-3 text-zinc-400">
+        <span className="mr-2 text-zinc-600" aria-hidden="true">▸</span>
+        {text}
+      </div>
+    )
+  }
+
+  if (line.type === 'spacer') {
+    return <div className="h-3" aria-hidden="true" />
+  }
+
   if (line.type === 'api') {
     return (
-      <div>
-        {text}
+      <div className="flex items-start">
+        <span className="mr-2 whitespace-pre text-zinc-600" aria-hidden="true">
+          {isLastInGroup ? '└──' : '├──'}
+        </span>
+        <div>
+          <span className="mr-2 text-emerald-400">{line.status}</span>
+          {text}
 
-        {line.links && (
-          <span className="ml-3 inline-flex flex-wrap gap-x-4">
-            {line.links.map((link) => {
-              const available = link.href !== '#'
+          {line.links && (
+            <span className="ml-3 inline-flex flex-wrap gap-x-4">
+              {line.links.map((link) => {
+                const available = link.href !== '#'
 
-              if (!available) {
+                if (!available) {
+                  return (
+                    <span
+                      key={link.label}
+                      className="text-zinc-700"
+                    >
+                      [{link.label}]
+                    </span>
+                  )
+                }
+
                 return (
-                  <span
+                  <a
                     key={link.label}
-                    className="text-zinc-700"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="
+                      text-zinc-400
+                      underline
+                      underline-offset-4
+                      transition-colors
+                      hover:text-white
+                    "
                   >
                     [{link.label}]
-                  </span>
+                  </a>
                 )
-              }
-
-              return (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    text-zinc-400
-                    underline
-                    underline-offset-4
-                    transition-colors
-                    hover:text-white
-                  "
-                >
-                  [{link.label}]
-                </a>
-              )
-            })}
-          </span>
-        )}
+              })}
+            </span>
+          )}
+        </div>
       </div>
     )
   }
@@ -280,7 +316,7 @@ export function Terminal() {
                 animation: `terminal-typewriter ${duration}ms steps(${steps}, end) ${delay}ms both`,
               }}
             >
-              <TerminalLineView line={line} />
+              <TerminalLineView line={line} isLastInGroup={lines[index + 1]?.type !== 'api'} />
             </div>
           )
         })}
