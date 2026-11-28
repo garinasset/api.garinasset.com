@@ -39,8 +39,8 @@ const lines: TerminalLine[] = [
     status: '✓',
     links: [
       {
-        label: 'OpenWrt - Luci',
-        href: 'https://github.com/garinasset/updns',
+        label: '软件源',
+        href: 'https://downloads.garinasset.com/updns/openwrt/',
       },
       {
         label: '官方主页',
