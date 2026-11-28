@@ -183,49 +183,41 @@ function TerminalLineView({ line, isLastInGroup }: { line: TerminalLine; isLastI
   if (line.type === 'api') {
     return (
       <div className="flex items-start">
-        <span className="mr-2 whitespace-pre text-zinc-600" aria-hidden="true">
+        <span className="mr-2 shrink-0 whitespace-pre text-zinc-600" aria-hidden="true">
           {isLastInGroup ? '└──' : '├──'}
         </span>
-        <div>
-          <span className="mr-2 text-emerald-400">{line.status}</span>
-          {text}
+        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3">
+          <span className="whitespace-nowrap">
+            <span className="mr-2 text-emerald-400">{line.status}</span>
+            {text}
+          </span>
 
-          {line.links && (
-            <span className="ml-3 inline-flex flex-wrap gap-x-4">
-              {line.links.map((link) => {
-                const available = link.href !== '#'
+          {line.links?.map((link) => {
+            const available = link.href !== '#'
 
-                if (!available) {
-                  return (
-                    <span
-                      key={link.label}
-                      className="text-zinc-700"
-                    >
-                      [{link.label}]
-                    </span>
-                  )
-                }
+            if (!available) {
+              return (
+                <span
+                  key={link.label}
+                  className="whitespace-nowrap text-zinc-700"
+                >
+                  [{link.label}]
+                </span>
+              )
+            }
 
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="
-                      text-zinc-400
-                      underline
-                      underline-offset-4
-                      transition-colors
-                      hover:text-white
-                    "
-                  >
-                    [{link.label}]
-                  </a>
-                )
-              })}
-            </span>
-          )}
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap text-zinc-400 underline underline-offset-4 transition-colors hover:text-white"
+              >
+                [{link.label}]
+              </a>
+            )
+          })}
         </div>
       </div>
     )

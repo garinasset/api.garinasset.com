@@ -1,8 +1,12 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
   title: 'API 目录 - 嘉林资产',
+}
+
+export const viewport: Viewport = {
+  themeColor: '#000',
 }
 
 export default function RootLayout({
