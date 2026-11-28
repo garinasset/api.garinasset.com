@@ -44,7 +44,7 @@ const lines: TerminalLine[] = [
       },
       {
         label: '官方主页',
-        href: 'https://downloads.garinasset.com/updns/',
+        href: 'https://updns.garinasset.com',
       },
     ],
   },
